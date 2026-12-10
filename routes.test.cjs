@@ -1,0 +1,4 @@
+const test = require('node:test');const assert = require('node:assert/strict');const {page,search,trusted}=require('./routes.cjs');
+test('known navigation only',()=>{assert.equal(page('likes'),'https://soundcloud.com/you/likes');assert.equal(page('__proto__'),null);assert.equal(page('https://evil.example'),null);});
+test('search is safely encoded',()=>{assert.equal(search(' a&b '),'https://soundcloud.com/search?q=a%26b');assert.equal(search(' '),null);assert.equal(search(null),null);});
+test('trusted origin restriction',()=>{assert.equal(trusted('https://soundcloud.com/discover'),true);assert.equal(trusted('https://secure.soundcloud.com'),true);for(const u of ['http://soundcloud.com','https://soundcloud.com.evil.example','https://evil.example/?soundcloud.com','https://user@soundcloud.com','javascript:alert(1)'])assert.equal(trusted(u),false);});
