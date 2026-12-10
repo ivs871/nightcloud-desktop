@@ -7,7 +7,7 @@ if errorlevel 1 (
   exit /b 1
 )
 if not exist node_modules\.bin\electron.cmd (
-  call npm install
+  call npm install --no-audit --no-fund --foreground-scripts --loglevel=verbose --fetch-retries=1 --fetch-timeout=60000
   if errorlevel 1 (pause & exit /b 1)
 )
 call npm start

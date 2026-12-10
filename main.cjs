@@ -1,6 +1,7 @@
 const {app, BrowserWindow, WebContentsView, ipcMain, shell, Menu, session, nativeTheme} = require('electron');
 const path = require('node:path');
 const {page, search, trusted} = require('./routes.cjs');
+const updates=require('./updater.cjs');
 let win, view;
 const SIDE = 248, TOP = 76;
 function tell(state) { if (win && !win.isDestroyed()) win.webContents.send('nightcloud:status', state); }
@@ -28,11 +29,15 @@ function create() {
   wc.on('render-process-gone', () => tell('Страница остановилась. Нажми ↻.'));
   win.on('closed', () => { if (!wc.isDestroyed()) wc.close(); win = null; view = null; });
   navigate(page('home'));
+  win.webContents.once('did-finish-load',()=>{setTimeout(()=>{if(win&&!win.isDestroyed())updates.check(win,false);},3000);});
 }
 ipcMain.on('nightcloud:command', (event, cmd, arg) => {
   if (!win || !view || event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame) return;
   const wc = view.webContents;
   switch(cmd) {
+    case 'update-check': updates.check(win,true); break;
+    case 'update-token': updates.saveToken(win,arg); break;
+    case 'update-clear': updates.clearToken(win); break;
     case 'view': if(typeof arg === 'boolean') view.setVisible(arg); break;
     case 'local-audio': if(typeof arg === 'boolean') wc.setAudioMuted(arg); break;
     case 'theme': if(arg === 'light' || arg === 'dark') nativeTheme.themeSource = arg; break;
