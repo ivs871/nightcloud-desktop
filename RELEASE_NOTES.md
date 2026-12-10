@@ -1,12 +1,16 @@
-# NightCloud 0.4.1 Preview
+# NightCloud 0.4.2 Preview
 
 ## Скачать / Download
 
-[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.1/NightCloud-Setup-0.4.1-x64.exe)
+[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.2/NightCloud-Setup-0.4.2-x64.exe)
 
-[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.1/NightCloud-Portable-0.4.1-x64.zip)
+[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.2/NightCloud-Portable-0.4.2-x64.zip)
 
 Windows x64. EXE — установка; ZIP — распаковать всю папку и запустить NightCloud.exe. Исходный код доступен отдельно в Source code (zip).
+
+## 0.4.2 — Official NightCloud Discord ID
+- Предустановлен публичный Application ID NightCloud: 1580700182516072461. Пустое ранее сохранённое поле автоматически заполняется. Пользовательские корректные ID сохраняются.
+- Rich Presence остаётся добровольным, выключен по умолчанию. Ресурс nightcloud нужно загрузить в Developer Portal. Подключение и вид статуса требуют тестирования в Discord Desktop.
 
 ## 0.4.1 — Discord Presence Update
 - Статус Listening с названием локального файла, временем и ссылкой скачивания NightCloud.
