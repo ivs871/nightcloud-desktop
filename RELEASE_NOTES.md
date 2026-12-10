@@ -1,12 +1,19 @@
-# NightCloud 0.3.3 Preview
+# NightCloud 0.4.0 Preview
 
 ## Скачать / Download
 
-[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.3.3/NightCloud-Setup-0.3.3-x64.exe)
+[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.0/NightCloud-Setup-0.4.0-x64.exe)
 
-[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.3.3/NightCloud-Portable-0.3.3-x64.zip)
+[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.0/NightCloud-Portable-0.4.0-x64.zip)
 
 Windows x64. EXE — установка; ZIP — распаковать всю папку и запустить NightCloud.exe. Исходный код доступен отдельно в Source code (zip).
+
+## 0.4.0 — Settings, Audio II, Discord & Server Preview
+- Категории настроек: общие, звук, воспроизведение, оформление, клавиши, уведомления, интеграции, обновления. Обновлены палитры и карточки всех семи тем.
+- Звуковые профили локальных файлов (имя, размер, дата изменения), A–B loop, экспериментальный Crossfade 1–12 секунд. Crossfade отключается при повторе, A–B, перемешивании; переход использует текущую обработку до переключения файла. Проверка реальных переходов на Windows ещё требуется.
+- Добровольный Discord Rich Presence через локальный IPC: имя файла и настроенная картинка приложения. Нужен Discord Application ID; автоматическое получение обложки трека пока не реализовано.
+- Отдельный локальный сервер, настоящая авторизация токенами, защищённый Developer, кастомные роли/права, текстовые значки, объявления, аудит, beta permission и флаг Maintenance. Админка в браузере, запуск по SERVER.md. Не развёрнут в интернете и не синхронизирован с SoundCloud или профилем Electron.
+- Мини-плеер отложен; это предварительная версия, не production-ready.
 
 ## Performance & Gaming Update — 0.3.3
 - Ручной игровой режим: кнопка в верхней панели, настройках и системном трее; по умолчанию выключен.

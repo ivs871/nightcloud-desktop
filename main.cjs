@@ -3,6 +3,7 @@ const path = require('node:path');
 const {page, search, trusted} = require('./routes.cjs');
 const updates=require('./updater.cjs');
 const Game=require('./game-mode.js');
+const {Presence}=require('./discord.cjs');const rpc=new Presence(status=>{if(win&&!win.isDestroyed())win.webContents.send('nightcloud:rpc-status',status);});
 let game=Game.defaults(),registered=new Map(),capturing=false,lastBindings={};
 function shortcutStatus(){if(win&&!win.isDestroyed())win.webContents.send('nightcloud:shortcuts',{active:[...registered.keys()],failed:game.globalKeys&&!capturing?Game.plan(lastBindings).filter(x=>!registered.has(x.action)).map(x=>x.action):[]});}
 function registerKeys(){for(const key of registered.values())globalShortcut.unregister(key);registered.clear();if(game.globalKeys&&!capturing){for(const {action,key} of Game.plan(lastBindings)){try{if(globalShortcut.register(key,()=>playerAction('hotkey:'+action)))registered.set(action,key);}catch{}}}shortcutStatus();}
@@ -47,12 +48,14 @@ ipcMain.on('nightcloud:command', (event, cmd, arg) => {
   if (!win || !view || event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame) return;
   const wc = view.webContents;
   switch(cmd) {
+    case 'server-admin': shell.openExternal('http://127.0.0.1:8787/').catch(()=>{}); break;
+    case 'rpc-config': if(arg&&typeof arg==='object')rpc.configure(arg); break;
     case 'game-mode': if(arg&&typeof arg==='object')setGame(arg); break;
     case 'global-bindings': if(arg&&typeof arg==='object'){lastBindings=arg;registerKeys();} break;
     case 'shortcut-capture': if(typeof arg==='boolean'){capturing=arg;registerKeys();} break;
     case 'scale': if(Number.isInteger(arg)&&arg>=75&&arg<=150&&arg%5===0){scale=arg/100;win.webContents.setZoomFactor(scale);wc.setZoomFactor(scale);resizeView();} break;
     case 'tray-pref': if(typeof arg==='boolean')closeToTray=arg; break;
-    case 'player-state': if(arg&&typeof arg.playing==='boolean'&&typeof arg.name==='string'){localPlaying=arg.playing;trackName=arg.name.slice(0,120);refreshTray();} break;
+    case 'player-state': if(arg&&typeof arg.playing==='boolean'&&typeof arg.name==='string'){localPlaying=arg.playing;trackName=arg.name.slice(0,120);refreshTray();rpc.update(localPlaying,trackName);} break;
     case 'track-notification': if(!game.enabled&&arg&&typeof arg.name==='string'&&Notification.isSupported()){new Notification({title:'NightCloud',body:arg.name.slice(0,160),silent:arg.silent!==false}).show();} break;
     case 'search-category': if(arg&&typeof arg.q==='string'&&['all','sounds','people','sets'].includes(arg.category)){const q=arg.q.trim().slice(0,300);if(q){view.setVisible(true);navigate('https://soundcloud.com/search'+(arg.category==='all'?'':'/'+arg.category)+'?q='+encodeURIComponent(q));}} break;
     case 'update-check': updates.check(win,true); break;
@@ -68,5 +71,5 @@ ipcMain.on('nightcloud:command', (event, cmd, arg) => {
   }
 });
 app.whenReady().then(() => {Menu.setApplicationMenu(null);app.setAppUserModelId('local.nightcloud.desktop');create();createTray();});
-app.on('before-quit',()=>{quitting=true;globalShortcut.unregisterAll();});
+app.on('before-quit',()=>{quitting=true;globalShortcut.unregisterAll();rpc.stop();});
 app.on('window-all-closed', () => app.quit());
