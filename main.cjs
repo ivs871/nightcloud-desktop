@@ -1,14 +1,19 @@
-const {app, BrowserWindow, WebContentsView, ipcMain, shell, Menu, session, nativeTheme} = require('electron');
+const {app, BrowserWindow, WebContentsView, ipcMain, shell, Menu, session, nativeTheme, Tray, nativeImage, Notification} = require('electron');
 const path = require('node:path');
 const {page, search, trusted} = require('./routes.cjs');
 const updates=require('./updater.cjs');
-let win, view;
-const SIDE = 248, TOP = 76;
+let win, view, tray, quitting=false, scale=1, closeToTray=true, localPlaying=false, trackName='', trayMenu;
+const SIDE = 220, TOP = 62;
+function resizeView(){if(!win||!view||win.isDestroyed())return;const [width,height]=win.getContentSize();const x=Math.round(SIDE*scale),y=Math.round(TOP*scale);view.setBounds({x,y,width:Math.max(1,width-x),height:Math.max(1,height-y)});}
+function show(){if(win&&!win.isDestroyed()){win.show();win.focus();}}
+function playerAction(action){if(win&&!win.isDestroyed())win.webContents.send('nightcloud:player',action);}
+function refreshTray(){if(!tray)return;trayMenu=Menu.buildFromTemplate([{label:'Открыть NightCloud',click:show},{label:localPlaying?'Пауза (локальный трек)':'Воспроизвести локальный трек',click:()=>playerAction('toggle')},{label:'Следующий локальный трек',click:()=>playerAction('next')},{label:'Предыдущий локальный трек',click:()=>playerAction('prev')},{label:'Выключить / включить звук',click:()=>playerAction('mute')},{type:'separator'},{label:'Настройки',click:()=>{show();playerAction('settings');}},{label:'Выход',click:()=>{quitting=true;app.quit();}}]);tray.setContextMenu(trayMenu);tray.setToolTip(('NightCloud'+(trackName?' — '+trackName:'')).slice(0,120));}
+function createTray(){try{tray=new Tray(nativeImage.createFromPath(path.join(__dirname,'icon.ico')));tray.on('double-click',show);refreshTray();}catch(e){console.warn('Tray unavailable',e.message);}}
 function tell(state) { if (win && !win.isDestroyed()) win.webContents.send('nightcloud:status', state); }
 function navigate(url) { if (url && view && trusted(url)) view.webContents.loadURL(url).catch(() => {}); }
 function external(url) { try { const u = new URL(url); if (u.protocol === 'https:' && !u.username && !u.password) shell.openExternal(u.href).catch(() => {}); } catch {} }
 function create() {
-  win = new BrowserWindow({width: 1360, height: 900, minWidth: 850, minHeight: 560, title: 'NightCloud — Music desktop', backgroundColor: '#101014', webPreferences: {preload: path.join(__dirname, 'preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true}});
+  win = new BrowserWindow({width: 1360, height: 900, minWidth: 850, minHeight: 560, title: 'NightCloud — Music desktop', backgroundColor: '#090909', icon:path.join(__dirname,'icon.ico'), webPreferences: {preload: path.join(__dirname, 'preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true}});
   win.webContents.setWindowOpenHandler(() => ({action:'deny'}));
   win.webContents.on('will-navigate', e => e.preventDefault());
   win.loadFile('index.html');
@@ -17,8 +22,8 @@ function create() {
   ses.setPermissionCheckHandler(() => false);
   view = new WebContentsView({webPreferences: {session: ses, nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true}});
   win.contentView.addChildView(view);
-  function resize() { if (!win || win.isDestroyed()) return; const [width,height] = win.getContentSize(); view.setBounds({x:SIDE,y:TOP,width:Math.max(1,width-SIDE),height:Math.max(1,height-TOP)}); }
-  resize(); win.on('resize',resize);
+  resizeView(); win.on('resize',resizeView);
+  win.on('close',e=>{if(!quitting&&closeToTray&&tray){e.preventDefault();win.hide();}});
   const wc = view.webContents;
   wc.on('will-navigate', (event,url) => { if (!trusted(url)) {event.preventDefault(); external(url);} });
   wc.on('will-redirect', (event,url) => { if (!trusted(url)) {event.preventDefault(); external(url);} });
@@ -35,6 +40,11 @@ ipcMain.on('nightcloud:command', (event, cmd, arg) => {
   if (!win || !view || event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame) return;
   const wc = view.webContents;
   switch(cmd) {
+    case 'scale': if(Number.isInteger(arg)&&arg>=75&&arg<=150&&arg%5===0){scale=arg/100;win.webContents.setZoomFactor(scale);wc.setZoomFactor(scale);resizeView();} break;
+    case 'tray-pref': if(typeof arg==='boolean')closeToTray=arg; break;
+    case 'player-state': if(arg&&typeof arg.playing==='boolean'&&typeof arg.name==='string'){localPlaying=arg.playing;trackName=arg.name.slice(0,120);refreshTray();} break;
+    case 'track-notification': if(arg&&typeof arg.name==='string'&&Notification.isSupported()){new Notification({title:'NightCloud',body:arg.name.slice(0,160),silent:arg.silent!==false}).show();} break;
+    case 'search-category': if(arg&&typeof arg.q==='string'&&['all','sounds','people','sets'].includes(arg.category)){const q=arg.q.trim().slice(0,300);if(q){view.setVisible(true);navigate('https://soundcloud.com/search'+(arg.category==='all'?'':'/'+arg.category)+'?q='+encodeURIComponent(q));}} break;
     case 'update-check': updates.check(win,true); break;
     case 'view': if(typeof arg === 'boolean') view.setVisible(arg); break;
     case 'local-audio': if(typeof arg === 'boolean') wc.setAudioMuted(arg); break;
@@ -47,5 +57,6 @@ ipcMain.on('nightcloud:command', (event, cmd, arg) => {
     case 'browser': external(trusted(wc.getURL()) ? wc.getURL() : page('home')); break;
   }
 });
-app.whenReady().then(() => {Menu.setApplicationMenu(null);create();});
+app.whenReady().then(() => {Menu.setApplicationMenu(null);app.setAppUserModelId('local.nightcloud.desktop');create();createTray();});
+app.on('before-quit',()=>{quitting=true;});
 app.on('window-all-closed', () => app.quit());
