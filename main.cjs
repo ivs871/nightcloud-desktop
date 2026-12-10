@@ -2,8 +2,8 @@ const {app, BrowserWindow, WebContentsView, ipcMain, shell, Menu, session, nativ
 const path = require('node:path');
 const {page, search, trusted} = require('./routes.cjs');
 const updates=require('./updater.cjs');
-let win, view, tray, quitting=false, scale=1, closeToTray=true, localPlaying=false, trackName='', trayMenu;
-const SIDE = 220, TOP = 62;
+let win, view, tray, quitting=false, scale=.9, closeToTray=true, localPlaying=false, trackName='', trayMenu;
+const SIDE = 198, TOP = 56;
 function resizeView(){if(!win||!view||win.isDestroyed())return;const [width,height]=win.getContentSize();const x=Math.round(SIDE*scale),y=Math.round(TOP*scale);view.setBounds({x,y,width:Math.max(1,width-x),height:Math.max(1,height-y)});}
 function show(){if(win&&!win.isDestroyed()){win.show();win.focus();}}
 function playerAction(action){if(win&&!win.isDestroyed())win.webContents.send('nightcloud:player',action);}
@@ -22,7 +22,7 @@ function create() {
   ses.setPermissionCheckHandler(() => false);
   view = new WebContentsView({webPreferences: {session: ses, nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true}});
   win.contentView.addChildView(view);
-  resizeView(); win.on('resize',resizeView);
+  win.webContents.setZoomFactor(scale); view.webContents.setZoomFactor(scale); resizeView(); win.on('resize',resizeView);
   win.on('close',e=>{if(!quitting&&closeToTray&&tray){e.preventDefault();win.hide();}});
   const wc = view.webContents;
   wc.on('will-navigate', (event,url) => { if (!trusted(url)) {event.preventDefault(); external(url);} });
