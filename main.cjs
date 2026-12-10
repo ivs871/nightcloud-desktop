@@ -36,8 +36,6 @@ ipcMain.on('nightcloud:command', (event, cmd, arg) => {
   const wc = view.webContents;
   switch(cmd) {
     case 'update-check': updates.check(win,true); break;
-    case 'update-token': updates.saveToken(win,arg); break;
-    case 'update-clear': updates.clearToken(win); break;
     case 'view': if(typeof arg === 'boolean') view.setVisible(arg); break;
     case 'local-audio': if(typeof arg === 'boolean') wc.setAudioMuted(arg); break;
     case 'theme': if(arg === 'light' || arg === 'dark') nativeTheme.themeSource = arg; break;

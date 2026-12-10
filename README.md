@@ -25,6 +25,10 @@
 ## Версия 0.2.1
 В настройках добавлены настраиваемые локальные горячие клавиши с проверкой конфликтов и сбросом, таймер сна и реальный спектр на Web Audio. Все три функции относятся к локальному аудиоплееру; глобальные бинды и управление SoundCloud ещё не реализованы. При выходе из локального плеера таймер отменяется. См. [ROADMAP.md](ROADMAP.md). Запуск на Windows пока не проверен.
 
-## 0.2.2 — Windows installer and updates
-GitHub Actions builds NSIS x64, runs tests, and publishes versioned private releases with installer, blockmap and latest.yml. The workflow can also be started manually. Increment package.json version for every new release; never overwrite existing release assets. Download the first installer from Releases. No Node.js is needed on the installed client.
-Private update access: create a fine-grained PAT restricted to this repository with Contents read-only, enter in Settings → Updates, not in chat or source code. Windows safeStorage encrypts the token per user. Update checks run on startup and by button; download/install need confirmation. Revoke token through GitHub if compromised. No production code signing certificate is configured; do not bypass Windows security. For public distribution use a separate public releases repository and signed installers.
+## Скачать NightCloud (Windows x64)
+[GitHub Releases](https://github.com/ivs871/nightcloud-desktop/releases/latest) — установщик NightCloud-Setup-<version>-x64.exe после публикации релиза. Node.js для установки не требуется. Это ранняя тестовая версия; работоспособность на Windows пока не подтверждена. Не отключайте защиту Windows.
+
+## 0.2.3 — публичные обновления
+Проверка обновлений при запуске и по кнопке Настройки → Обновления; скачивание и установка после подтверждения. Для публичного репозитория не требуются аккаунт или токен GitHub. Если ранее создавался PAT, отзовите его в GitHub Settings → Developer settings. Предыдущий зашифрованный файл токена больше не используется.
+
+GitHub Actions собирает установщик и проверяет тесты при изменении версии. Скачайте артефакт для тестирования. Публикация релиза выполняется вручную через Run workflow с publish_release=true после проверки установщика, прав на распространение, истории на наличие секретов и готовности подписи кода. Установщики пока не подписаны; не отключайте системные средства защиты. Повышайте версию для каждого выпуска. Не перезаписывайте старые релизы. Исходный код публичен после изменения видимости, лицензия не назначена. NightCloud не аффилирован с SoundCloud.
