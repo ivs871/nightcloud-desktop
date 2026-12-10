@@ -1,12 +1,19 @@
-# NightCloud 0.3.1 Preview
+# NightCloud 0.3.2 Preview
 
 ## Скачать / Download
 
-[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.3.1/NightCloud-Setup-0.3.1-x64.exe)
+[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.3.2/NightCloud-Setup-0.3.2-x64.exe)
 
-[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.3.1/NightCloud-Portable-0.3.1-x64.zip)
+[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.3.2/NightCloud-Portable-0.3.2-x64.zip)
 
 Windows x64. EXE — установка; ZIP — распаковать всю папку и запустить NightCloud.exe. Исходный код доступен отдельно в Source code (zip).
+
+## Sound Update — 0.3.2
+- Графический 10-полосный EQ: точки мышью и клавиатурой, ±12 dB, кнопки пресетов, сабвуфер.
+- Скорость 0.5–2× с сохранением тональности, независимый экспериментальный питч ±12 полутонов через AudioWorklet.
+- Эффекты Off / Slow / Fast / 8D (панорамирование) / Bass / Custom, сброс звука и сохранение глобальных настроек.
+- Кнопка «Звук» в плеере и компактный экран настроек. Сохранились визуализатор и таймер сна.
+- Только локальные файлы. Гранулярная обработка питча может вносить слышимые артефакты; при сбое процессора обычный звук остаётся доступен. Настройки на отдельный трек и A–B loop пока не реализованы.
 
 ## Что изменилось в 0.3.1
 - Новый компактный интерфейс: масштаб 90% по умолчанию, более узкий сайдбар и низкая верхняя панель.

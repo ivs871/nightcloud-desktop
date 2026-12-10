@@ -1,13 +1,13 @@
 {
   "name": "nightcloud-desktop",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "NightCloud independent desktop preview and local music player",
   "author": "NightCloud project",
   "main": "main.cjs",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "test": "node --check main.cjs && node --check preload.cjs && node --check renderer.js && node --check workspace.js && node --test routes.test.cjs settings.test.cjs extras.test.cjs local-data.test.cjs ui-layout.test.cjs",
+    "test": "node --check main.cjs && node --check preload.cjs && node --check renderer.js && node --check workspace.js && node --check sound-ui.js && node --check pitch-worklet.js && node --test routes.test.cjs settings.test.cjs extras.test.cjs local-data.test.cjs ui-layout.test.cjs sound.test.cjs",
     "dist": "node make-icon.cjs && electron-builder --win nsis --x64 --publish never",
     "prestart": "node make-icon.cjs"
   },
@@ -32,7 +32,10 @@
       "workspace.css",
       "local-data.js",
       "brand.svg",
-      "icon.ico"
+      "icon.ico",
+      "sound-ui.js",
+      "sound.css",
+      "pitch-worklet.js"
     ],
     "win": {
       "target": "nsis",
