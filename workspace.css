@@ -21,3 +21,6 @@ main,#workspace{inset:56px 0 0 198px}#work-content{padding:28px 30px 44px;max-wi
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .side-panel .library-empty{min-height:110px;padding:12px 8px;border:0;background:var(--side);border-radius:12px;gap:6px}.side-panel .empty-symbol{width:30px;height:30px;border-radius:9px;font-size:17px}.side-panel .library-empty h3{font-size:13px;font-weight:600}.side-panel .library-empty p{font-size:11px;line-height:1.45}.track-label:disabled{opacity:.7}.work-row .track-label:hover:not(:disabled){background:transparent;color:var(--text)}.transport .active{color:var(--accent)}
+
+/* Gaming mode never changes the audio settings. */
+#game-top[aria-pressed=true]{background:var(--soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.game-info{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}.game-mode *{animation:none!important;transition:none!important}.game-mode #visualizer-canvas{display:none!important}.game-mode #search-preview{box-shadow:none}

@@ -1,12 +1,19 @@
-# NightCloud 0.3.2 Preview
+# NightCloud 0.3.3 Preview
 
 ## Скачать / Download
 
-[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.3.2/NightCloud-Setup-0.3.2-x64.exe)
+[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.3.3/NightCloud-Setup-0.3.3-x64.exe)
 
-[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.3.2/NightCloud-Portable-0.3.2-x64.zip)
+[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.3.3/NightCloud-Portable-0.3.3-x64.zip)
 
 Windows x64. EXE — установка; ZIP — распаковать всю папку и запустить NightCloud.exe. Исходный код доступен отдельно в Source code (zip).
+
+## Performance & Gaming Update — 0.3.3
+- Ручной игровой режим: кнопка в верхней панели, настройках и системном трее; по умолчанию выключен.
+- В игровом режиме отключается визуализатор, CSS-анимации и уведомления о локальных треках; настройки звука не меняются.
+- Спектр не вычисляется при скрытом или свернутом окне, повторно используется буфер частот.
+- Опциональные глобальные горячие клавиши Windows: play/pause, mute, громкость и перемотка. Проверяются конфликты регистрации; сочетания временно освобождаются при перенастройке.
+- Мини-плеер отложен. Автоматическое определение игры, замеры CPU/RAM и глобальное управление SoundCloud не реализованы. Глобальные клавиши требуют проверки на Windows.
 
 ## Sound Update — 0.3.2
 - Графический 10-полосный EQ: точки мышью и клавиатурой, ±12 dB, кнопки пресетов, сабвуфер.
