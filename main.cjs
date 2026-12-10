@@ -55,7 +55,8 @@ ipcMain.on('nightcloud:command', (event, cmd, arg) => {
     case 'shortcut-capture': if(typeof arg==='boolean'){capturing=arg;registerKeys();} break;
     case 'scale': if(Number.isInteger(arg)&&arg>=75&&arg<=150&&arg%5===0){scale=arg/100;win.webContents.setZoomFactor(scale);wc.setZoomFactor(scale);resizeView();} break;
     case 'tray-pref': if(typeof arg==='boolean')closeToTray=arg; break;
-    case 'player-state': if(arg&&typeof arg.playing==='boolean'&&typeof arg.name==='string'){localPlaying=arg.playing;trackName=arg.name.slice(0,120);refreshTray();rpc.update(localPlaying,trackName);} break;
+    case 'rpc-progress': if(arg&&typeof arg.name==='string'&&typeof arg.playing==='boolean')rpc.update(arg.playing,arg.name.slice(0,128),arg); break;
+    case 'player-state': if(arg&&typeof arg.playing==='boolean'&&typeof arg.name==='string'){localPlaying=arg.playing;trackName=arg.name.slice(0,120);refreshTray();rpc.update(localPlaying,trackName,arg);} break;
     case 'track-notification': if(!game.enabled&&arg&&typeof arg.name==='string'&&Notification.isSupported()){new Notification({title:'NightCloud',body:arg.name.slice(0,160),silent:arg.silent!==false}).show();} break;
     case 'search-category': if(arg&&typeof arg.q==='string'&&['all','sounds','people','sets'].includes(arg.category)){const q=arg.q.trim().slice(0,300);if(q){view.setVisible(true);navigate('https://soundcloud.com/search'+(arg.category==='all'?'':'/'+arg.category)+'?q='+encodeURIComponent(q));}} break;
     case 'update-check': updates.check(win,true); break;

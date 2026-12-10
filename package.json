@@ -1,6 +1,6 @@
 {
   "name": "nightcloud-desktop",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "NightCloud independent desktop preview and local music player",
   "author": "NightCloud project",
   "main": "main.cjs",

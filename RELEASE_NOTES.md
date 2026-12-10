@@ -1,12 +1,17 @@
-# NightCloud 0.4.0 Preview
+# NightCloud 0.4.1 Preview
 
 ## Скачать / Download
 
-[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.0/NightCloud-Setup-0.4.0-x64.exe)
+[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.1/NightCloud-Setup-0.4.1-x64.exe)
 
-[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.0/NightCloud-Portable-0.4.0-x64.zip)
+[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.1/NightCloud-Portable-0.4.1-x64.zip)
 
 Windows x64. EXE — установка; ZIP — распаковать всю папку и запустить NightCloud.exe. Исходный код доступен отдельно в Source code (zip).
+
+## 0.4.1 — Discord Presence Update
+- Статус Listening с названием локального файла, временем и ссылкой скачивания NightCloud.
+- Большой и маленький фирменные ресурсы Discord, маленькая картинка с URL и отдельная кнопка скачивания. Отображение зависит от клиента Discord.
+- Пауза очищает статус; перемотка и изменение скорости обновляют время. Требуется Application ID и ресурс nightcloud. Реальный статус и шкала прогресса требуют проверки в Discord Desktop. Метаданные артиста и индивидуальные обложки ещё не подключены.
 
 ## 0.4.0 — Settings, Audio II, Discord & Server Preview
 - Категории настроек: общие, звук, воспроизведение, оформление, клавиши, уведомления, интеграции, обновления. Обновлены палитры и карточки всех семи тем.
