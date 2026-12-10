@@ -1,16 +1,17 @@
 {
   "name": "nightcloud-desktop",
-  "version": "0.4.3",
-  "description": "NightCloud independent desktop preview and local music player",
+  "version": "0.4.4",
+  "description": "NightCloud independent desktop preview and local music player for Windows and macOS",
   "author": "NightCloud project",
   "main": "main.cjs",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "test": "node --check main.cjs && node --check preload.cjs && node --check renderer.js && node --check workspace.js && node --check sound-ui.js && node --check pitch-worklet.js && node --check game-mode.js && node --check audio-extras.js && node --check discord.cjs && node --test routes.test.cjs settings.test.cjs extras.test.cjs local-data.test.cjs ui-layout.test.cjs sound.test.cjs game-mode.test.cjs audio-extras.test.cjs discord.test.cjs server/server.test.cjs track-meta.test.cjs",
+    "test": "node --check main.cjs && node --check preload.cjs && node --check renderer.js && node --check workspace.js && node --check sound-ui.js && node --check pitch-worklet.js && node --check game-mode.js && node --check audio-extras.js && node --check discord.cjs && node --test routes.test.cjs settings.test.cjs extras.test.cjs local-data.test.cjs ui-layout.test.cjs sound.test.cjs game-mode.test.cjs audio-extras.test.cjs discord.test.cjs server/server.test.cjs track-meta.test.cjs platform.test.cjs",
     "dist": "node make-icon.cjs && electron-builder --win nsis --x64 --publish never",
     "prestart": "node make-icon.cjs",
-    "server": "node server/server.cjs"
+    "server": "node server/server.cjs",
+    "dist:mac": "node make-icon.cjs && electron-builder --mac dmg --publish never"
   },
   "devDependencies": {
     "electron": "45.7.0",
@@ -41,7 +42,8 @@
       "settings-layout.css",
       "audio-extras.js",
       "discord.cjs",
-      "track-meta.cjs"
+      "track-meta.cjs",
+      "icon.png"
     ],
     "win": {
       "target": "nsis",
@@ -62,7 +64,17 @@
         "private": false
       }
     ],
-    "artifactName": "NightCloud-Setup-${version}-${arch}.${ext}"
+    "artifactName": "NightCloud-Setup-${version}-${arch}.${ext}",
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.music",
+      "icon": "icon.png",
+      "artifactName": "NightCloud-Mac-${version}-${arch}.${ext}",
+      "identity": "-",
+      "notarize": false
+    }
   },
   "dependencies": {
     "electron-updater": "^6.6.2",

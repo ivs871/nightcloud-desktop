@@ -1,16 +1,16 @@
 # NightCloud
-Независимый экспериментальный музыкальный клиент для Windows x64. Не является официальным приложением SoundCloud.
+Независимый экспериментальный музыкальный клиент для Windows x64 и macOS (Apple Silicon / Intel). Не является официальным приложением SoundCloud.
 
 ## Скачать
-[Windows (EXE) и Portable ZIP — страница релизов](https://github.com/ivs871/nightcloud-desktop/releases)
+[Windows (EXE / ZIP) и macOS (DMG) — страница релизов](https://github.com/ivs871/nightcloud-desktop/releases)
 
-В релизе 0.4.3 Preview предусмотрены два отдельных файла: NightCloud-Setup-0.4.3-x64.exe и NightCloud-Portable-0.4.3-x64.zip. ZIP нужно полностью распаковать и запустить NightCloud.exe. Приложение предварительное, без цифровой подписи. Если выпуск не опубликован, сборки доступны в Actions после входа в GitHub.
+В релизе 0.4.4 Preview предусмотрены Windows EXE, Portable ZIP и два macOS DMG (arm64 для Apple Silicon и x64 для Intel). Для Mac открой DMG и перенеси NightCloud.app в Applications. Сборка не заверена Apple и требует ручного тестирования. Автообновление на Mac пока не поддерживается.
 
 ## Состояние
 Собственная оболочка, локальная музыка, очередь, библиотека, масштаб, темы, системный трей, история и редактор ролей. Встроенный официальный сайт SoundCloud работает отдельно от локального плеера; его аккаунт и функции не интегрированы через API. Локальный редактор ролей — не серверная админка. Подробности: [RELEASE_NOTES.md](RELEASE_NOTES.md), [PRODUCT_SPEC.md](PRODUCT_SPEC.md).
 
 ## Разработка
-Node.js 24: npm install, npm test, npm start. Для установщика Windows: npm run dist. CI также создаёт портативный ZIP. Не вводите пароль SoundCloud в сторонние формы; используйте официальный сайт.
+Node.js 24: npm install, npm test, npm start. Для установщика Windows: npm run dist. Для macOS на Mac: npm run dist:mac -- --arm64 или --x64. CI также создаёт портативный ZIP. Не вводите пароль SoundCloud в сторонние формы; используйте официальный сайт.
 
 ## Сервер и интеграции
 [Инструкция запуска локальной серверной админки](SERVER.md). Discord Rich Presence требует Application ID и зарегистрированного изображения. SoundCloud API пока ожидает одобрения.

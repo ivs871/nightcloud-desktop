@@ -1,5 +1,6 @@
 const {app, BrowserWindow, WebContentsView, ipcMain, shell, Menu, session, nativeTheme, Tray, nativeImage, Notification, globalShortcut} = require('electron');
 const path = require('node:path');
+const mac=process.platform==='darwin';const appIcon=path.join(__dirname,mac?'icon.png':'icon.ico');
 const {page, search, trusted} = require('./routes.cjs');
 const updates=require('./updater.cjs');
 const Game=require('./game-mode.js');
@@ -16,12 +17,12 @@ function resizeView(){if(!win||!view||win.isDestroyed())return;const [width,heig
 function show(){if(win&&!win.isDestroyed()){win.show();win.focus();}}
 function playerAction(action){if(win&&!win.isDestroyed())win.webContents.send('nightcloud:player',action);}
 function refreshTray(){if(!tray)return;trayMenu=Menu.buildFromTemplate([{label:'Открыть NightCloud',click:show},{label:localPlaying?'Пауза (локальный трек)':'Воспроизвести локальный трек',click:()=>playerAction('toggle')},{label:'Следующий локальный трек',click:()=>playerAction('next')},{label:'Предыдущий локальный трек',click:()=>playerAction('prev')},{label:'Выключить / включить звук',click:()=>playerAction('mute')},{type:'separator'},{label:'Игровой режим',type:'checkbox',checked:game.enabled,click:()=>playerAction('game-toggle')},{label:'Настройки',click:()=>{show();playerAction('settings');}},{label:'Выход',click:()=>{quitting=true;app.quit();}}]);tray.setContextMenu(trayMenu);tray.setToolTip(('NightCloud'+(trackName?' — '+trackName:'')).slice(0,120));}
-function createTray(){try{tray=new Tray(nativeImage.createFromPath(path.join(__dirname,'icon.ico')));tray.on('double-click',show);refreshTray();}catch(e){console.warn('Tray unavailable',e.message);}}
+function createTray(){try{tray=new Tray(mac?nativeImage.createFromPath(appIcon).resize({width:18,height:18}):nativeImage.createFromPath(appIcon));tray.on('double-click',show);refreshTray();}catch(e){console.warn('Tray unavailable',e.message);}}
 function tell(state) { if (win && !win.isDestroyed()) win.webContents.send('nightcloud:status', state); }
 function navigate(url) { if (url && view && trusted(url)) view.webContents.loadURL(url).catch(() => {}); }
 function external(url) { try { const u = new URL(url); if (u.protocol === 'https:' && !u.username && !u.password) shell.openExternal(u.href).catch(() => {}); } catch {} }
 function create() {
-  win = new BrowserWindow({width: 1360, height: 900, minWidth: 850, minHeight: 560, title: 'NightCloud — Music desktop', backgroundColor: '#090909', icon:path.join(__dirname,'icon.ico'), webPreferences: {preload: path.join(__dirname, 'preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true}});
+  win = new BrowserWindow({width: 1360, height: 900, minWidth: 850, minHeight: 560, title: 'NightCloud — Music desktop', backgroundColor: '#090909', icon:appIcon, webPreferences: {preload: path.join(__dirname, 'preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true}});
   win.webContents.setWindowOpenHandler(() => ({action:'deny'}));
   win.webContents.on('will-navigate', e => e.preventDefault());
   win.loadFile('index.html');
@@ -72,6 +73,7 @@ ipcMain.on('nightcloud:command', (event, cmd, arg) => {
     case 'browser': external(trusted(wc.getURL()) ? wc.getURL() : page('home')); break;
   }
 });
-app.whenReady().then(() => {Menu.setApplicationMenu(null);app.setAppUserModelId('local.nightcloud.desktop');create();createTray();});
+app.whenReady().then(() => {if(mac){Menu.setApplicationMenu(Menu.buildFromTemplate([{role:'appMenu'},{role:'editMenu'},{role:'viewMenu'},{role:'windowMenu'}]));}else{Menu.setApplicationMenu(null);if(process.platform==='win32')app.setAppUserModelId('local.nightcloud.desktop');}create();createTray();});
 app.on('before-quit',()=>{quitting=true;globalShortcut.unregisterAll();rpc.stop();});
-app.on('window-all-closed', () => app.quit());
+app.on('window-all-closed', () => {if(!mac)app.quit();});
+app.on('activate',()=>{if(win)show();else create();});

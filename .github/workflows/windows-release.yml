@@ -1,4 +1,4 @@
-name: NightCloud Windows release
+name: NightCloud Windows and macOS release
 on:
   workflow_dispatch:
     inputs:
@@ -14,12 +14,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: nightcloud-windows-release
+  group: nightcloud-desktop-release
   cancel-in-progress: false
 jobs:
-  release:
+  windows:
     permissions:
-      contents: write
+      contents: read
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
@@ -53,17 +53,71 @@ jobs:
             dist/latest.yml
           if-no-files-found: error
           compression-level: 0
-      - name: Publish development prerelease
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
-        shell: pwsh
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund --foreground-scripts --fetch-retries=2 --fetch-timeout=120000
+      - name: Test
+        run: npm test
+      - name: Build macOS DMG
+        run: npm run dist:mac -- --${{ matrix.arch }}
+      - name: Verify macOS package
+        shell: bash
+        run: |
+          version=$(node -p "require('./package.json').version")
+          file="dist/NightCloud-Mac-$version-${{ matrix.arch }}.dmg"
+          test -s "$file"
+          hdiutil verify "$file"
+          app=$(find dist -type d -name NightCloud.app -print -quit)
+          test -n "$app"
+          lipo -archs "$app/Contents/MacOS/NightCloud" | grep -qw '${{ matrix.arch == 'arm64' && 'arm64' || 'x86_64' }}'
+      - name: Upload macOS build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NightCloud-Mac-${{ matrix.arch }}
+          path: dist/NightCloud-Mac-*.dmg
+          if-no-files-found: error
+          compression-level: 0
+  publish:
+    needs: [windows, mac]
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: NightCloud-*
+          path: release
+          merge-multiple: true
+      - name: Publish all platforms in one release
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $version = node -p "require('./package.json').version"
-          $tag = "v$version"
-          $assets = @(Get-ChildItem dist -File | Where-Object { $_.Name -like 'NightCloud-Setup-*.exe' -or $_.Name -like 'NightCloud-Portable-*.zip' -or $_.Name -like '*.blockmap' -or $_.Name -eq 'latest.yml' } | ForEach-Object { $_.FullName })
-          if (!(Test-Path dist/latest.yml) -or !(Get-ChildItem dist/NightCloud-Setup-*.exe) -or !(Get-ChildItem dist/NightCloud-Portable-*.zip)) { throw "Missing release artifacts" }
-          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
-          if ($LASTEXITCODE -eq 0) { Write-Host "Release already exists; use a new version."; exit 0 }
-          gh release create $tag @assets --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "NightCloud $version Preview" --prerelease --notes-file RELEASE_NOTES.md
-          if ($LASTEXITCODE -ne 0) { throw "Release publication failed; build artifact remains available" }
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          for file in "NightCloud-Setup-$version-x64.exe" "NightCloud-Portable-$version-x64.zip" "NightCloud-Mac-$version-arm64.dmg" "NightCloud-Mac-$version-x64.dmg" latest.yml; do
+            test -s "release/$file"
+          done
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; use a new version."
+            exit 0
+          fi
+          gh release create "$tag" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "NightCloud $version Preview" --prerelease --notes-file RELEASE_NOTES.md

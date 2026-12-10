@@ -5,7 +5,7 @@ const notice=(win,message)=>dialog.showMessageBox(win,{type:'info',title:'NightC
 function setup(){if(!app.isPackaged||process.platform!=='win32')return null;if(!updater){updater=require('electron-updater').autoUpdater;updater.autoDownload=false;updater.autoInstallOnAppQuit=false;updater.allowPrerelease=false;updater.allowDowngrade=false;updater.logger=null;updater.on('error',()=>{});}return updater;}
 async function check(win,manual=false){
  if(!win||win.isDestroyed()||busy)return;
- const u=setup();if(!u){if(manual)await notice(win,'Updates require the installed Windows version (.exe).');return;}
+ const u=setup();if(!u){if(manual)await notice(win,'Automatic installation is supported for installed Windows builds only. On macOS, download the new DMG from GitHub Releases: https://github.com/ivs871/nightcloud-desktop/releases');return;}
  if(downloaded){if(manual)await installPrompt(win,u);return;}
  busy=true;try{
  u.setFeedURL({provider:'github',owner:'ivs871',repo:'nightcloud-desktop',private:false});
