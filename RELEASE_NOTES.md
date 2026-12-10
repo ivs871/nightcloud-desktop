@@ -1,12 +1,18 @@
-# NightCloud 0.4.2 Preview
+# NightCloud 0.4.3 Preview
 
 ## Скачать / Download
 
-[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.2/NightCloud-Setup-0.4.2-x64.exe)
+[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.3/NightCloud-Setup-0.4.3-x64.exe)
 
-[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.2/NightCloud-Portable-0.4.2-x64.zip)
+[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.3/NightCloud-Portable-0.4.3-x64.zip)
 
 Windows x64. EXE — установка; ZIP — распаковать всю папку и запустить NightCloud.exe. Исходный код доступен отдельно в Source code (zip).
+
+## 0.4.3 — Discord Activity Update
+- Чтение названия, исполнителя и встроенной обложки локальных аудиофайлов. Без тегов используется очищенное имя файла, без удаления значимых цифр.
+- Встроенная обложка отображается в NightCloud. Для Discord можно указать общедоступный HTTPS URL отдельно для текущего трека; без него используется логотип. Автоматической загрузки локальных изображений в интернет нет.
+- Убраны повторяющиеся подписи NightCloud, сохранён маленький логотип, кнопка Download NightCloud.
+- Реальные файлы и внешний вид Discord требуют проверки; SoundCloud API пока не подключён.
 
 ## 0.4.2 — Official NightCloud Discord ID
 - Предустановлен публичный Application ID NightCloud: 1580700182516072461. Пустое ранее сохранённое поле автоматически заполняется. Пользовательские корректные ID сохраняются.

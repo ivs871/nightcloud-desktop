@@ -24,3 +24,5 @@ main,#workspace{inset:56px 0 0 198px}#work-content{padding:28px 30px 44px;max-wi
 
 /* Gaming mode never changes the audio settings. */
 #game-top[aria-pressed=true]{background:var(--soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.game-info{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}.game-mode *{animation:none!important;transition:none!important}.game-mode #visualizer-canvas{display:none!important}.game-mode #search-preview{box-shadow:none}
+
+.cover img.track-art{width:100%;height:100%;object-fit:cover;opacity:1}body[data-theme=white] .cover img.track-art{filter:none}

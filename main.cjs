@@ -44,6 +44,7 @@ function create() {
   navigate(page('home'));
   win.webContents.once('did-finish-load',()=>{setTimeout(()=>{if(win&&!win.isDestroyed())updates.check(win,false);},3000);});
 }
+ipcMain.handle('nightcloud:track-meta',async(event,filePath)=>{if(!win||win.isDestroyed()||event.sender!==win.webContents||event.senderFrame!==win.webContents.mainFrame)return null;return require('./track-meta.cjs').readTrack(filePath);});
 ipcMain.on('nightcloud:command', (event, cmd, arg) => {
   if (!win || !view || event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame) return;
   const wc = view.webContents;
