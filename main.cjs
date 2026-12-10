@@ -1,8 +1,8 @@
-const {app, BrowserWindow, WebContentsView, ipcMain, shell, Menu, session} = require('electron');
+const {app, BrowserWindow, WebContentsView, ipcMain, shell, Menu, session, nativeTheme} = require('electron');
 const path = require('node:path');
 const {page, search, trusted} = require('./routes.cjs');
 let win, view;
-const SIDE = 208, TOP = 76;
+const SIDE = 248, TOP = 76;
 function tell(state) { if (win && !win.isDestroyed()) win.webContents.send('nightcloud:status', state); }
 function navigate(url) { if (url && view && trusted(url)) view.webContents.loadURL(url).catch(() => {}); }
 function external(url) { try { const u = new URL(url); if (u.protocol === 'https:' && !u.username && !u.password) shell.openExternal(u.href).catch(() => {}); } catch {} }
@@ -33,8 +33,11 @@ ipcMain.on('nightcloud:command', (event, cmd, arg) => {
   if (!win || !view || event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame) return;
   const wc = view.webContents;
   switch(cmd) {
-    case 'page': navigate(page(arg)); break;
-    case 'search': navigate(search(arg)); break;
+    case 'view': if(typeof arg === 'boolean') view.setVisible(arg); break;
+    case 'local-audio': if(typeof arg === 'boolean') wc.setAudioMuted(arg); break;
+    case 'theme': if(arg === 'light' || arg === 'dark') nativeTheme.themeSource = arg; break;
+    case 'page': view.setVisible(true); navigate(page(arg)); break;
+    case 'search': view.setVisible(true); navigate(search(arg)); break;
     case 'back': if(wc.navigationHistory.canGoBack()) wc.navigationHistory.goBack(); break;
     case 'forward': if(wc.navigationHistory.canGoForward()) wc.navigationHistory.goForward(); break;
     case 'reload': wc.reload(); break;

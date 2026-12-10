@@ -1,0 +1,5 @@
+const test=require('node:test');const assert=require('node:assert/strict');const S=require('./settings.js');
+test('default is high, night, and flat',()=>{const d=S.defaults();assert.equal(d.quality,'high');assert.equal(d.theme,'night');assert.equal(d.gains.length,10);assert.ok(d.gains.every(v=>v===0));});
+test('all seven themes and three qualities accepted',()=>{assert.equal(S.themes.length,7);assert.equal(S.qualities.length,3);for(const theme of S.themes)for(const quality of S.qualities){const x=S.normalize({theme,quality});assert.equal(x.theme,theme);assert.equal(x.quality,quality);}});
+test('custom gains bounded and invalid values sanitized',()=>{const d=S.normalize({preset:'custom',gains:[100,-100,null,'2',NaN,0,1,2,3,4]});assert.deepEqual(d.gains,[12,-12,0,0,0,0,1,2,3,4]);});
+test('presets normalized and not mutated by consumers',()=>{const d=S.normalize({preset:'bass'});assert.equal(d.gains[0],7);d.gains[0]=0;assert.equal(S.presets.bass[0],7);assert.equal(S.normalize({theme:'bad'}).theme,'night');});

@@ -1,13 +1,13 @@
 {
   "name": "nightcloud-desktop",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Unofficial personal desktop browser for SoundCloud",
   "author": "NightCloud project",
   "main": "main.cjs",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "test": "node --test routes.test.cjs",
+    "test": "node --test *.test.cjs",
     "dist": "electron-builder --win nsis --x64"
   },
   "devDependencies": {
@@ -24,7 +24,8 @@
       "index.html",
       "style.css",
       "renderer.js",
-      "package.json"
+      "package.json",
+      "settings.js"
     ],
     "win": {
       "target": "nsis"
