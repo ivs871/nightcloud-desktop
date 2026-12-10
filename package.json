@@ -1,6 +1,6 @@
 {
   "name": "nightcloud-desktop",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Unofficial personal desktop browser for SoundCloud",
   "author": "NightCloud project",
   "main": "main.cjs",
