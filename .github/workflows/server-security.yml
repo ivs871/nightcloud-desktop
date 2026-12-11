@@ -1,0 +1,24 @@
+name: NightCloud server security
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'server/**'
+      - '.github/workflows/server-security.yml'
+      - 'compose.yaml'
+      - 'Caddyfile'
+      - 'Dockerfile.server'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  security-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test server/server.test.cjs server/security.test.cjs
+      - name: Validate compose configuration
+        run: NC_DOMAIN=music.example.org docker compose config --quiet
