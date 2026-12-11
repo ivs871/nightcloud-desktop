@@ -52,7 +52,7 @@ ipcMain.on('nightcloud:command', (event, cmd, arg) => {
   if (!win || !view || event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame) return;
   const wc = view.webContents;
   switch(cmd) {
-    case 'server-admin': shell.openExternal((NCServer.address()||'http://127.0.0.1:8787')+'/').catch(()=>{}); break;
+    case 'server-admin': shell.openExternal('http://127.0.0.1:8787/').catch(()=>{}); break;
     case 'rpc-config': if(arg&&typeof arg==='object')rpc.configure(arg); break;
     case 'game-mode': if(arg&&typeof arg==='object')setGame(arg); break;
     case 'global-bindings': if(arg&&typeof arg==='object'){lastBindings=arg;registerKeys();} break;

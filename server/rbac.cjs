@@ -3,7 +3,7 @@ const {randomBytes,randomUUID,createHash,timingSafeEqual}=require('node:crypto')
 const perms=['users.view','users.create','users.block','users.rotate','roles.create','roles.edit','roles.delete','roles.assign','roles.revoke','badges.assign','audit.view','announcements.publish','maintenance.manage','beta.access'];
 const hash=t=>createHash('sha256').update(t).digest('hex');
 const token=()=>randomBytes(32).toString('base64url');
-function safeEqual(a,b){return typeof a==='string'&&typeof b==='string'&&a.length===64&&b.length===64&&timingSafeEqual(Buffer.from(a),Buffer.from(b));}
+function safeEqual(a,b){return typeof a==='string'&&typeof b==='string'&&/^[0-9a-f]{64}$/.test(a)&&/^[0-9a-f]{64}$/.test(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));}
 function makeDB(name){const secret=token(),owner={id:randomUUID(),name:String(name).trim().slice(0,80)||'Developer',owner:true,hash:hash(secret),roles:[],badge:'',blocked:false};return {secret,db:{version:1,users:[owner],roles:[{id:'admin',name:'Admin',color:'#6495ed',icon:'shield',priority:90,permissions:['users.view','users.create','users.block','users.rotate','roles.assign','roles.revoke','badges.assign','audit.view','announcements.publish'],visible:true},{id:'beta',name:'Beta Tester',color:'#9966cc',icon:'flask',priority:10,permissions:['beta.access'],visible:true}],audit:[],announcements:[],maintenance:false}};}
 function authenticate(db,secret){if(typeof secret!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(secret))return null;const h=hash(secret);return db.users.find(u=>!u.blocked&&safeEqual(u.hash,h))||null;}
 function rolesOf(db,u){return db.roles.filter(r=>u.roles.includes(r.id));}
