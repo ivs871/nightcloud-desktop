@@ -1,18 +1,23 @@
-# NightCloud 0.4.4 Preview
+# NightCloud 0.4.5 Preview
 
 ## Скачать / Download
 
-[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.4/NightCloud-Setup-0.4.4-x64.exe)
+[**⬇ Скачать для Windows (EXE)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.5/NightCloud-Setup-0.4.5-x64.exe)
 
-[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.4/NightCloud-Portable-0.4.4-x64.zip)
+[**⬇ Скачать ZIP-архив (Portable)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.5/NightCloud-Portable-0.4.5-x64.zip)
 
-[**⬇ Скачать для macOS — Apple Silicon (M1 и новее, DMG)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.4/NightCloud-Mac-0.4.4-arm64.dmg)
+[**⬇ Скачать для macOS — Apple Silicon (M1 и новее, DMG)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.5/NightCloud-Mac-0.4.5-arm64.dmg)
 
-[**⬇ Скачать для macOS — Intel (DMG)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.4/NightCloud-Mac-0.4.4-x64.dmg)
+[**⬇ Скачать для macOS — Intel (DMG)**](https://github.com/ivs871/nightcloud-desktop/releases/download/v0.4.5/NightCloud-Mac-0.4.5-x64.dmg)
 
 Mac: открой DMG и перетащи NightCloud.app в Applications. Сборка Preview без Developer ID и нотариального заверения Apple, поэтому Gatekeeper может не разрешить запуск. Автообновление macOS не включено; новые DMG скачиваются вручную. Совместимость и работа на реальном Mac требуют тестирования.
 
 Windows x64. EXE — установка; ZIP — распаковать всю папку и запустить NightCloud.exe. Исходный код доступен отдельно в Source code (zip).
+
+## 0.4.5 — Server & Administration Pilot
+- Вход в отдельный аккаунт NightCloud по токену из профиля приложения, серверные роли, значки, объявления, флаг обслуживания. Токен хранится в памяти до выхода.
+- Админка: обзор, поиск, блокировка, перевыпуск токенов, удаление объявлений, защищённый Developer.
+- Docker Compose + Caddy для закрытого пилота на VPS с HTTPS. Реальный хостинг ещё не настроен. Инструкция SERVER.md.
 
 ## 0.4.4 — macOS Preview
 - Две DMG-сборки: Apple Silicon arm64 и Intel x64, рядом с Windows EXE и ZIP.

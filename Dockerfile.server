@@ -1,0 +1,8 @@
+FROM node:24-bookworm-slim
+WORKDIR /app
+COPY --chown=node:node server/ ./server/
+RUN mkdir -p /data && chown node:node /data
+USER node
+ENV NC_DB=/data/db.json NC_HOST=0.0.0.0 NC_PORT=8787
+EXPOSE 8787
+ENTRYPOINT ["node","server/server.cjs"]

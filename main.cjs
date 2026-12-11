@@ -4,6 +4,7 @@ const mac=process.platform==='darwin';const appIcon=path.join(__dirname,mac?'ico
 const {page, search, trusted} = require('./routes.cjs');
 const updates=require('./updater.cjs');
 const Game=require('./game-mode.js');
+const NCServer=require('./server-client.cjs').createClient();
 const {Presence}=require('./discord.cjs');const rpc=new Presence(status=>{if(win&&!win.isDestroyed())win.webContents.send('nightcloud:rpc-status',status);});
 let game=Game.defaults(),registered=new Map(),capturing=false,lastBindings={};
 function shortcutStatus(){if(win&&!win.isDestroyed())win.webContents.send('nightcloud:shortcuts',{active:[...registered.keys()],failed:game.globalKeys&&!capturing?Game.plan(lastBindings).filter(x=>!registered.has(x.action)).map(x=>x.action):[]});}
@@ -46,11 +47,12 @@ function create() {
   win.webContents.once('did-finish-load',()=>{setTimeout(()=>{if(win&&!win.isDestroyed())updates.check(win,false);},3000);});
 }
 ipcMain.handle('nightcloud:track-meta',async(event,filePath)=>{if(!win||win.isDestroyed()||event.sender!==win.webContents||event.senderFrame!==win.webContents.mainFrame)return null;return require('./track-meta.cjs').readTrack(filePath);});
+ipcMain.handle('nightcloud:account',async(event,action,arg)=>{if(!win||win.isDestroyed()||event.sender!==win.webContents||event.senderFrame!==win.webContents.mainFrame)return {error:'Forbidden'};try{let data;if(action==='login')data=await NCServer.login(arg?.address,arg?.token);else if(action==='refresh')data=await NCServer.refresh();else if(action==='logout')data=NCServer.logout();else return {error:'Unknown action'};return {data};}catch(e){return {error:e.message,status:e.status||0};}});
 ipcMain.on('nightcloud:command', (event, cmd, arg) => {
   if (!win || !view || event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame) return;
   const wc = view.webContents;
   switch(cmd) {
-    case 'server-admin': shell.openExternal('http://127.0.0.1:8787/').catch(()=>{}); break;
+    case 'server-admin': shell.openExternal((NCServer.address()||'http://127.0.0.1:8787')+'/').catch(()=>{}); break;
     case 'rpc-config': if(arg&&typeof arg==='object')rpc.configure(arg); break;
     case 'game-mode': if(arg&&typeof arg==='object')setGame(arg); break;
     case 'global-bindings': if(arg&&typeof arg==='object'){lastBindings=arg;registerKeys();} break;
